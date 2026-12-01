@@ -7,9 +7,8 @@ kind: task
 component: DOCS
 epic: "[[Документация]]"
 date: 2026-12-01
-status: in-progress
-assignee: "сессия 01.12 (worker, ПК)"
-claimed: 2026-12-01 12:00
+status: review
+question: "Метод в узле — 2150aee целиком; приведены правила агента, очередь человека, v3 docs check (две новые проверки, vic3_tools a5dc6e7) — принято?"
 touches: ["docs/methodology/", "CLAUDE.md", "vic3_tools/vic3tools/docs_lint.py"]
 ---
 # DOCS-6 — Метод 2150aee в проект
@@ -27,3 +26,4 @@ touches: ["docs/methodology/", "CLAUDE.md", "vic3_tools/vic3tools/docs_lint.py"]
 ## Ход
 
 - 01.12 — прочитано: [[Перевод проекта на методологию (migration guide)]], [[Задача (issue)]], [[Очередь человека (review queue)]], [[Проверка (docs lint)]], [[Проект из нескольких репо (polyrepo)]]. Правила vic3 отправлены в метод — 2150aee (выбор пользователя 01.12: «дослать всё», с audience).
+- 01.12 — копия метода — 2150aee (узел d7e1b7d); v3 docs check: claim_unread и adr_unplaced (vic3_tools a5dc6e7); правила узла и очередь человека (2d3becd); заявки ночи 21.11 сняты (aec1fc7). `v3 docs check` — 0 находок; справочно — 65 принятых ADR вне понятий и правил, разбирать по одному при работе с их темой.

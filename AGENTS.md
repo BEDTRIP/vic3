@@ -89,9 +89,23 @@ Codex — читает по этой таблице):
 | `vic3-sandbox` | прогон игры в ВМ или на ПК, логи и вылеты, дамп движка | общее — `vic3_tools/claude-plugin/skills/vic3-sandbox/`, проектное — `vic3_mods/.claude/skills/vic3-sandbox/` |
 | `run-report` | отчёт по прогону форка | `Economic-and-Financial-Ledgerdemain-Mod/.claude/skills/run-report/` |
 
+Codex находит их и сам — `.agents/skills/` узла: ссылки (junction) на папки из таблицы, не в git; нет их — создать:
+`Get-ChildItem vic3_tools\claude-plugin\skills -Directory | % { New-Item -ItemType Junction ".agents\skills\$($_.Name)"
+-Target $_.FullName }` и так же `run-report` форка.
+
 Новое наблюдение о движке — в справочник навыка `vic3-modding`; как устроена механика игры — граф ваниль
 (`vic3_mods_out/docs/vanilla/`: термины, карточки объектов, справочник движка) и что меняет каждый мод
 (`vic3_mods_out/docs/<мод>/`) — генерат `v3 graph`, руками не править.
+
+## Codex
+
+- Запуск — из `C:\ProjectData\vic3` (узел): тогда он читает этот файл; правила репо — его `AGENTS.md`, прочитать сам,
+  когда работа уходит в репо.
+- Хук начала сессии с картой метода — `.codex/hooks.json` узла (локальный, не в git; Codex просит одобрить его в
+  `/hooks`); не одобрен — карта метода читается руками, см. начало файла.
+- Codex нужна запись в узел и четыре репо, в `C:\Users\Andrey\Documents\Paradox Interactive\Victoria 3` (логи, сейвы,
+  живые копии модов) и сеть для `git push` / `gh`; ВМ-песочница — через PowerShell, как в навыке `vic3-sandbox`.
+- `/loop` у Codex нет: длинная очередь — одной сессией по «Порядку» этапа или `codex exec` на задачу.
 
 ## Проверка в игре и работа без человека
 

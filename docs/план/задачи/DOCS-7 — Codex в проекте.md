@@ -7,9 +7,8 @@ kind: task
 component: DOCS
 epic: "[[Документация]]"
 date: 2026-12-01
-status: in-progress
-assignee: "сессия 01.12 (worker, ПК)"
-claimed: 2026-12-01 12:00
+status: review
+question: "Открой Codex в C:\ProjectDataic3 и дай задачу из очереди: начинает с плана и метода, находит навыки ($vic3-modding и др.) и v3? Одобри хук в /hooks. Принято?"
 touches: ["AGENTS.md", "CLAUDE.md", "vic3_mods/AGENTS.md", "vic3_mods/CLAUDE.md", "Economic-and-Financial-Ledgerdemain-Mod/AGENTS.md", "Economic-and-Financial-Ledgerdemain-Mod/CLAUDE.md"]
 ---
 # DOCS-7 — Codex в проекте
@@ -29,3 +28,4 @@ touches: ["AGENTS.md", "CLAUDE.md", "vic3_mods/AGENTS.md", "vic3_mods/CLAUDE.md"
 ## Ход
 
 - 01.12 — прочитано: [[Перевод проекта на методологию (migration guide)]], [[Проект из нескольких репо (polyrepo)]], [[Окружение (infrastructure)]].
+- 01.12 — AGENTS.md в узле (11df195), пачке (5f6a363), форке (0d2d8107; правила форка — по раскладке после ДОК: план в узле, ADR, audience); CLAUDE.md — @AGENTS.md и своё. Навыки для Codex — junction в `.agents/skills/` узла (не в git). Окружение: `v3 setup` (глоссарий 1.15.3), tiger 1.19.0 у рабочего — `v3 doctor` «всё готово». Игра — 1.15.3: [[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]. Сама сессия Codex не проверена — Codex на ПК у рабочего не стоит.

@@ -10,3 +10,5 @@
 /.claude/settings.local.json
 /.obsidian/workspace.json
 /.obsidian/workspace-mobile.json
+# навыки для Codex — ссылки (junction) на навыки плагина и форка, ставятся локально (AGENTS.md, «Инструменты»)
+/.agents/
