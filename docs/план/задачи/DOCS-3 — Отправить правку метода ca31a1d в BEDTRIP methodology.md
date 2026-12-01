@@ -7,9 +7,9 @@ kind: task
 component: DOCS
 epic: "[[Документация]]"
 date: 2026-11-20
-status: blocked
+status: review
 touches: ["репо methodology на GitHub"]
-question: "Дай токену рабочего запись в BEDTRIP/methodology (тогда отправлю сам) — или отправь патч _tmp_analysis/methodology-ca31a1d.patch (два коммита: ca31a1d, 8442e0a): git am и git push"
+question: "Посмотри коммит 2150aee в BEDTRIP/methodology (правила vic3 поверх 132b5b1, audience — метка фильтра) — принято?"
 ---
 # DOCS-3 — Отправить правку метода ca31a1d в BEDTRIP/methodology
 
@@ -29,3 +29,4 @@ question: "Дай токену рабочего запись в BEDTRIP/methodol
 
 - 20.11 — заведена при переводе на задачи ([[DOCS-1 — Перевод документов на метод ca31a1d|DOCS-1]]).
 - 20.11 — в метод добавлен 8442e0a (audience — метка фильтра); копия в узле — с него; патч — оба коммита.
+- 01.12 — у токена есть запись; ca31a1d частью уже в 132b5b1 (polyrepo), остаток и 8442e0a — коммитом 2150aee (выбор пользователя 01.12 «дослать всё»); копия в узле — 2150aee ([[DOCS-6 — Метод 2150aee в проект|DOCS-6]]). Ссылка `[[README|…]]` в «Перевод проекта» — не тронута, известное узла.
