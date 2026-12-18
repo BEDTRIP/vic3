@@ -7,9 +7,7 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-12-18
-status: in-progress
-assignee: Codex-F-1812
-claimed: 2026-12-18T11:21
+status: todo
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/common/"]
 ---
 # FORK-36 — Защиты расчётов E&F при пустых данных
@@ -26,3 +24,5 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/common/"]
 ## Ход
 
 - 18.12 — прочитано [[Мост GUI]], [[Новая страна]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
+- 18.12 — форк уже ограничивает снизу `building_financial_num` и `base_demande_currency_fix`, продавцы в `08_list_effect` в списках. Далее проверить условия делений в `00_economic_scripted_value.txt` (4429, 4821, 5051–5788, 6181) и `01_economic_company_value.txt` (28). Заявка снята до переноса по порядку этапа.
+- Список рынка глобальный и в `09_ef_other.txt`, и в `market_panel.gui`. Переносить на страну только вместе с обработчиками и AddScope. Проверка двух игроков вместе с [[FORK-29 — Мост GUI в мультиплеере|FORK-29]], отдельно от передачи чисел мостом. Файлы _dev и наблюдатель для запуска не нужны.
