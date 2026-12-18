@@ -1,6 +1,6 @@
 ---
 type: issue
-description: "Технологии и институты под систему форка"
+description: "Низкий приоритет. Технологии и институты под систему форка"
 project: vic3
 tags: [форк]
 kind: task
