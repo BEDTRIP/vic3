@@ -7,7 +7,8 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-12-18
-status: in-progress
+status: review
+question: "Проверить в игре после починки ВМ: листинг Fiskars, возврат к частному владению и отсутствие переключения у FAMAE."
 assignee: Codex-F-1812
 claimed: 2026-12-18T11:33
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/common/scripted_effects/ld_listing_switch.txt"]
@@ -23,3 +24,4 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/common/scripted_effects/ld_li
 ## Ход
 
 - 18.12 — прочитано [[Компания в форке]], [[ADR-0228 — Выход на биржу — IPO|ADR-0228]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
+- 18.12 — Форк `a15a56d5`. Во всех пяти эффектах по 267 типов, добавлены 10, сняты 9 с категорией bureaucrat_owned. Линт, генераторы, индекс и документы проверены.
