@@ -7,7 +7,9 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-11-20
-status: todo
+status: in-progress
+assignee: Codex-F-1812
+claimed: 2026-12-18T11:29
 aliases: ["ОБН.Ф2"]
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 ---
@@ -30,3 +32,5 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 - 20.11 — уточнена по снимку 1.15.2 ([[SRC-6 — Снимок источников и граф на 1.15.2|SRC-6]]).
 
 - 18.12 — [[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]], 1.15.2 → 1.15.3. Методы производства с 1.15.2 не менялись. Из `base_values` убраны country_officers_pol_str_mult = 3 и country_soldiers_pol_str_mult = 1.5. В форке `00_ef_static_modifier.txt` дописывает чеканку через INJECT, удалённые множители не возвращает.
+
+- 18.12 — прочитано [[Строительство в форке]], [[ADR-0247 — Лимит стройсекторов и домохозяйства — без изменений в R9|ADR-0247]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
