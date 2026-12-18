@@ -7,7 +7,9 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-12-18
-status: todo
+status: in-progress
+assignee: Codex-F-1812
+claimed: 2026-12-18T11:33
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/", "ВМ-песочница"]
 ---
 # FORK-35 — Контекст множителей модификаторов в 1.15
@@ -26,3 +28,5 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/", "ВМ-песочница"]
 ## Ход
 
 - 18.12 — из сравнения апстрима [[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]], out `b1167626`. Гипотеза автора требует проверки.
+
+- 18.12 — прочитано [[Металл]], [[Финцентр]], [[Мост GUI]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
