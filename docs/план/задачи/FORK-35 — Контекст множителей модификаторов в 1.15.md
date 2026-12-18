@@ -7,7 +7,8 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-12-18
-status: in-progress
+status: review
+question: "Проверить в игре после починки ВМ: задать разные значения стране и цели, сравнить фактические множители столицы и здания на старте и следующем тике с явным расчётом страны."
 assignee: Codex-F-1812
 claimed: 2026-12-18T11:33
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/", "ВМ-песочница"]
@@ -30,3 +31,4 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/", "ВМ-песочница"]
 - 18.12 — из сравнения апстрима [[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]], out `b1167626`. Гипотеза автора требует проверки.
 
 - 18.12 — прочитано [[Металл]], [[Финцентр]], [[Мост GUI]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
+- 18.12 — Форк `5d5affb4`, без правки до пробы. В `09_introduction_building_lvl.txt` строки 22101 и 22303 на уровне страны. Различать столицу (22173, gdp_view_fc) и здание (22327/33 и 22383/89, облигации и паи с base_demande_bond_fix). Сравнить историю `00_ef_building.txt:2879` до GLOBAL и тик `01_economic_scripted_effects.txt:6958`. В ld_metal_accounts явно root, в ld_cb_bond_issuance owner, в финансовом GUI scope:buyer.
