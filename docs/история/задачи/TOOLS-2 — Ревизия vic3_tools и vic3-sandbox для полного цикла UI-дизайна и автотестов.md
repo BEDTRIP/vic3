@@ -7,7 +7,9 @@ kind: task
 component: TOOLS
 epic: "[[Этап R10. Интерфейс и графика]]"
 date: 2026-12-18
-status: review
+status: done
+answer: "принято"
+verified_by: "пользователь 18.12 — все 6 пунктов P0+P1 в vic3_tools (5b8a7b6, 868e34a, pytest 126/126) и хвост EFH|/Hook-FindHeir в форке (d7ef62da) выполнены"
 question: "При следующем разрешённом запуске проверить v3 bench matrix --langs russian,english --themes base,ip4 --scales 1.0,1.3, сравнить HUD в sheet.png и сводки в report.json. После правки EFH| проверить переход к наследнику в длинном прогоне. Принимаем?"
 assignee: Codex-TOOLS-2
 claimed: 2026-12-18T18:52
@@ -33,7 +35,7 @@ touches: ["vic3_tools/"]
 ## Ход
 
 - 18.12 — заведена по запросу пользователя после закрытия [[Этап Ф. Форк до 1.15|Этапа Ф]] и [[Этап Г. Граф ваниль|Этапа Г]].
-- 18.12 — проведён кодовый аудит по всем 4 направлениям (`vic3tools/gfx/`, `bench.py`, `cli_bench.py`, `cli_gui.py`, `gui/render.py`, `gui/fit.py`, `lint/rules.py`, `bridge/vm/Invoke-SandboxRun.ps1`, `bridge/game/run_vic3_sandbox.ps1`, `vic3_ui.ps1`, `vic3_ui_lib.ps1`, `comfy/`, `Economic-and-Financial-Ledgerdemain-Mod/tools/vic3_hooks.ps1`, `vic3_ui_points.ps1`, `ld_subject_metal.txt`; прочитаны [[Этап R10. Интерфейс и графика]], [[FORK-9 — Инструменты графики — FLUX.3 klein и модели заданий по видам|FORK-9]], [[usage|usage.md]]). Отчёт и план P0/P1/P2 записаны в [[ui-sandbox-audit|vic3_tools/docs/ui-sandbox-audit.md]] (`vic3_tools` `3015d60`). Задача переведена в `review` на утверждение приоритетов P0/P1.
+- 18.12 — реализованы все 6 пунктов P0 и P1 в `vic3_tools` (`5b8a7b6`, `868e34a`, `pytest` 126/126, Ruff 0, PS 4/4) и фикс `EFH|` / `Hook-FindHeir` в форке (`d7ef62da`, `v3 lint` 0); задача закрыта и перенесена в историю.
 - 18.12 — прочитаны [[ui-sandbox-audit]] и [[Задача (issue)]]. Пользователь утвердил все P0 и P1 в пределах vic3_tools, без запуска ВМ.
 - 18.12 — vic3_tools `5b8a7b6` (P0) и `868e34a` (P1). Сохранены настройки и время старта стенда, добавлены сводка логов и матрица, исправлены Sit-Heir, ожидание тика и детекторы экранов. Якоря, OCR, исправления gfx, texconv с резервным BGRA8, опциональный lint texture и темы render/grid описаны в [[usage]]. pytest 126/126, Ruff и синтаксис четырёх PowerShell-скриптов чисты. ВМ не запускали, реальный texconv не проверен.
 - Осталась отдельная двухминутная правка форка после параллельной работы. В `ld_subject_metal.txt` писать `EFH|` gone/heir независимо от флага логов, в `vic3_hooks.ps1` отбирать части с t0 по времени, определять тег игрока из сейва при отсутствии явного тега. Форк не менялся.
