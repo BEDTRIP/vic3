@@ -7,7 +7,9 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-11-20
-status: todo
+status: in-progress
+assignee: Codex-F-1812
+claimed: 2026-12-18T11:22
 aliases: ["ОБН.Ф5"]
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 ---
@@ -32,3 +34,5 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 - 20.11 — уточнена по снимку 1.15.2 ([[SRC-6 — Снимок источников и граф на 1.15.2|SRC-6]]).
 
 - 18.12 — [[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]], 1.15.2 → 1.15.3. CMF 1.68.0 → 1.68.2 (out 662b071a, 47 файлов). Добавлен `three_frontiers_is_active_trigger`, переработаны события регентства в `events/iberia_events/regency_events.txt`, обновлены переводы. Совпадений изменённых игровых путей и ключей с форком нет, namespace не ID события. ETF 1.20.0 без обновления.
+
+- 18.12 — прочитано [[Новая страна]], [[Закон в форке]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
