@@ -7,7 +7,9 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-11-20
-status: todo
+status: in-progress
+assignee: Codex
+claimed: 2026-12-18T17:32:01
 aliases: ["ОБН.Ф6"]
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 depends: ["[[SRC-1 — Дамп движка 1.15 и справочник движка]]"]
@@ -25,5 +27,7 @@ depends: ["[[SRC-1 — Дамп движка 1.15 и справочник дви
 - `v3 lint`, `v3 conflicts` и прогон форка на 1.15 — без ошибок по затронутым записям
 
 ## Ход
+
+- 18.12 — прочитаны [[Этап Ф. Форк до 1.15]] и [[Проверка (docs lint)]].
 
 - 20.11 — заведена при переводе на задачи ([[DOCS-1 — Перевод документов на метод ca31a1d|DOCS-1]]).
