@@ -7,7 +7,8 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-11-20
-status: in-progress
+status: review
+question: "В отладочной панели рынка проверить общий список модификаторов без пустого поля сухопутной торговли."
 assignee: Codex
 claimed: 2026-12-18T17:32:01
 aliases: ["ОБН.Ф6"]
@@ -31,3 +32,6 @@ depends: ["[[SRC-1 — Дамп движка 1.15 и справочник дви
 - 18.12 — прочитаны [[Этап Ф. Форк до 1.15]] и [[Проверка (docs lint)]].
 
 - 20.11 — заведена при переводе на задачи ([[DOCS-1 — Перевод документов на метод ca31a1d|DOCS-1]]).
+- 18.12 — Форк `45f5bcb1`. По 906 файлам common, events, gui, gfx и localization сверены имена из effects.log, triggers.log, modifiers.log дампа 1.15.3 против 1.13 и 1.15.2 (граф `954f41a3`, `a75a29b0`). Из исчезнувших совпали только 187 модификаторов с определениями форка или его товарами.
+- `v3 refs` — в форке нет `add_war_exhaustion`, `damage_ship*`, `country_war_exhaustion_casualties_mult`. Отдельная проверка ключей вне дампа выявила `market_land_trade_capacity_add` в GUI. Поле убрано, активных ссылок 0. `country_private_construction_allocation_add` определён в PSC.
+- `v3 conflicts` с CMF и ETF — общих ключей записей 0, у CMF один общий файл и три GUI-типа. После перехода на абсолютные пути зависимостей `v3 lint` с Tiger — новых 0, 19 генераторов и витрина прошли проверку. ВМ не запускалась.
