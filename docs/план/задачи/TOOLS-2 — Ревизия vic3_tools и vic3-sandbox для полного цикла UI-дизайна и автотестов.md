@@ -7,8 +7,9 @@ kind: task
 component: TOOLS
 epic: "[[Этап R10. Интерфейс и графика]]"
 date: 2026-12-18
-status: review
-question: "Отчёт ревизии готов ([[ui-sandbox-audit]]). Утверждаем в работу все 3 пункта P0 (1. фикс pdx_settings/-WithGame + bench start/stop; 2. фикс Sit-Heir/Hook-FindHeir и устойчивость длинных прогонов; 3. v3 bench matrix с контакт-листом и разбором логов) и какие пункты P1 берём сразу после P0 (4. scale-aware vic3_ui + OCR click-text; 5. правки v3 gfx + texconv/BC7 + проверка texture в lint; 6. --theme в v3 gui render/grid)?"
+status: in-progress
+assignee: Codex-TOOLS-2
+claimed: 2026-12-18T18:52
 touches: ["vic3_tools/"]
 ---
 # TOOLS-2 — Ревизия vic3_tools и vic3-sandbox для полного цикла UI-дизайна и автотестов
@@ -32,3 +33,4 @@ touches: ["vic3_tools/"]
 
 - 18.12 — заведена по запросу пользователя после закрытия [[Этап Ф. Форк до 1.15|Этапа Ф]] и [[Этап Г. Граф ваниль|Этапа Г]].
 - 18.12 — проведён кодовый аудит по всем 4 направлениям (`vic3tools/gfx/`, `bench.py`, `cli_bench.py`, `cli_gui.py`, `gui/render.py`, `gui/fit.py`, `lint/rules.py`, `bridge/vm/Invoke-SandboxRun.ps1`, `bridge/game/run_vic3_sandbox.ps1`, `vic3_ui.ps1`, `vic3_ui_lib.ps1`, `comfy/`, `Economic-and-Financial-Ledgerdemain-Mod/tools/vic3_hooks.ps1`, `vic3_ui_points.ps1`, `ld_subject_metal.txt`; прочитаны [[Этап R10. Интерфейс и графика]], [[FORK-9 — Инструменты графики — FLUX.3 klein и модели заданий по видам|FORK-9]], [[usage|usage.md]]). Отчёт и план P0/P1/P2 записаны в [[ui-sandbox-audit|vic3_tools/docs/ui-sandbox-audit.md]] (`vic3_tools` `3015d60`). Задача переведена в `review` на утверждение приоритетов P0/P1.
+- 18.12 — прочитаны [[ui-sandbox-audit]] и [[Задача (issue)]]. Пользователь утвердил все P0 и P1 в пределах vic3_tools, без запуска ВМ.
