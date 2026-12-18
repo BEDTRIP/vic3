@@ -8,8 +8,8 @@ component: SRC
 epic: "[[Этап Г. Граф ваниль]]"
 date: 2026-12-18
 status: in-progress
-assignee: Antigravity (Claude Opus 5.5)
-claimed: 2026-12-18T11:10
+assignee: Claude Code (Claude Opus 5.5)
+claimed: 2026-12-18T11:23
 touches: ["vic3_mods_out/docs/"]
 ---
 # SRC-29 — Слой параметров и карта симулякра — пилот
@@ -26,3 +26,4 @@ touches: ["vic3_mods_out/docs/"]
 
 - 18.12 — заведена по [[ADR-0341 — граф ваниль — симулякр всей игры для агентов, параметры и влияния|ADR-0341]] (симулякр всей игры).
 - 18.12 — взял Antigravity (Claude Opus 5.5); прочитано: [[Задача (issue)]], [[Понятие (explanation)]], [[Внешний источник (vendoring)]], [[Ссылки (wikilinks)]], [[Как писать (style guide)]], [[ADR-0338 — граф — субъекты, счета, потоки, механики, рычаги, события|ADR-0338]], [[ADR-0341 — граф ваниль — симулякр всей игры для агентов, параметры и влияния|ADR-0341]], [[Этап Г. Граф ваниль]].
+- 18.12 — заявку Antigravity (упал на лимите, работы нет) снял и взял Claude Code (Claude Opus 5.5); прочитано то же, плюс [[Стройка]], [[Рынок и цены]], навыки `vic3-modding`, `vic3-search`.
