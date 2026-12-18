@@ -7,12 +7,12 @@ kind: task
 component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-11-20
-status: review
+status: done
 question: "Принять: в ВМ на 1.15.3 pm_arc_welded_buildings, pm_arcades и base_values загружаются без ошибок, генератор стройки 19/19 чист, прогон 1836–1848 — 0 ошибок форка."
-assignee: Codex-F-1812
-claimed: 2026-12-18T11:29
 aliases: ["ОБН.Ф2"]
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
+answer: "принято"
+verified_by: "пользователь 18.12 — принял Этап Ф (форк на 1.15.3, прогон 1848 без ошибок форка, docs-check-known.txt = 0)"
 ---
 # FORK-2 — `pm_arc_welded_buildings`, `pm_arcades`
 
@@ -37,3 +37,4 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 - 18.12 — прочитано [[Строительство в форке]], [[ADR-0247 — Лимит стройсекторов и домохозяйства — без изменений в R9|ADR-0247]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
 - 18.12 — Форк `b5888053`. Сектор берёт 35 инструментов и 5 меди, аркады — 1 + 170/70 ≈ 3,43 стройтовара и электричество. `base_values` уже INJECT. Линт чист, 19 совпадений генератора стройки. Отдельно расходится листинг, в параллельном графе 24 ссылки.
 - 18.12 — Проверено в ВМ на 1.15.3 (`fclean`, `fswi1847` / `fswi1847_p2` до 1848.1.1): методы `pm_arc_welded_buildings`, `pm_arcades` и `base_values` загружаются и работают без ошибок (`error.log`: 0 ошибок форка), `regen_ef_household_construction.py --check` (19/19) и `v3 lint` чистые.
+- 18.12 — принято пользователем, закрыто и перенесено в историю (Этап Ф).
