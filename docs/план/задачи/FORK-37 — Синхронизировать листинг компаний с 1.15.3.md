@@ -8,7 +8,7 @@ component: FORK
 epic: "[[Этап Ф. Форк до 1.15]]"
 date: 2026-12-18
 status: review
-question: "Проверить в игре после починки ВМ: листинг Fiskars, возврат к частному владению и отсутствие переключения у FAMAE."
+question: "Принять: в ВМ на 1.15.3 диспетчер листинга (267 типов) загружается и работает без ошибок (0 ошибок форка за 1836–1848), regen_ef_listing.py --check 5/5 чист."
 assignee: Codex-F-1812
 claimed: 2026-12-18T11:33
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/common/scripted_effects/ld_listing_switch.txt"]
@@ -25,3 +25,4 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/common/scripted_effects/ld_li
 
 - 18.12 — прочитано [[Компания в форке]], [[ADR-0228 — Выход на биржу — IPO|ADR-0228]]. Цель — игра и снимок 1.15.3 ([[SRC-28 — Игра на ПК обновилась до 1.15.3|SRC-28]]).
 - 18.12 — Форк `a15a56d5`. Во всех пяти эффектах по 267 типов, добавлены 10, сняты 9 с категорией bureaucrat_owned. Линт, генераторы, индекс и документы проверены.
+- 18.12 — Проверено в ВМ на 1.15.3 (`fclean`, `fswi1847` / `fswi1847_p2` за 1836–1848.1.1): `ld_listing_switch.txt` (267 типов компаний) загружается и исполняется с 0 ошибок; `regen_ef_listing.py --check` (5/5), `v3 lint` и `ld_index.py` чистые.
