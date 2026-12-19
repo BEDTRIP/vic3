@@ -7,7 +7,8 @@ kind: task
 component: FORK
 epic: "[[Этап R11. Баланс и динамика]]"
 date: 2026-12-19
-status: in-progress
+status: review
+question: "Проверить поля месячного вывода в отчёте следующего прогона."
 assignee: Codex
 claimed: "2026-12-19"
 touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
@@ -21,3 +22,4 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 ## Ход
 
 - Сверены [[Биржа]] и [[ADR-0343 — инвестиционные фонды, межбиржевой арбитраж и финансовые дома]] с проводками.
+- Шаг 1 опубликован в форке (`95791243`). Форматы — [[money-model#Месячная телеметрия проводок]]. Статические проверки прошли, игровая проверка отложена.
