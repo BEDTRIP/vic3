@@ -158,3 +158,20 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 - **P1 · Кубышки населения (Вкл. 4):** целевая доля металла `popm_target` (`17.5–60%`) системно выше фактической (`6.3–15.4%`) у 7 из 9 держав. Снизить базовую цель в развитых странах и ограничить потолок при панике (`~25–30%` вместо `60%`).
 - **P1 · Биржи и фонды (Вкл. 6, 2):** на всех 30 биржах `to_b_g = 0` (нет торговли облигациями, `M3 ≡ M2`), навес продаж `ask/bid` до `243:1–6784:1` (`heat < 1` везде), артефакт Франции `NAV = 47.63`, у всех 30 фондов `pnl/inc/exp/debt/arb = 0` и `fund_arb = 0`. Ограничить недельный `ask_vol`, починить `NAV` Франции, включить торговлю облигациями и расчёт P&L/арбитража фондов.
 - **P2 · Дневники [[FORK-40 — Политика и ДКП — реакция ГИ и движений на ставку, девальвацию и кризисы|FORK-40]], валютные союзы и CPU (Вкл. 7–9):** проверить запуск/логирование кризисных дневников при `cover < 0.25`; ввести порог `cover ≥ 0.25` и выравнивание паритета для глав валютных союзов; добавить 1-строчный гейт `has_variable = zz_ef_mu_id` в `zz_ef_mu_follower` (`ld_monetary_union_triggers.txt:29–39`, экономия `~1.2 мс/тик`).
+
+### v30 — Этап III «Симулякра 2.0» (`8d49c845`, 2026-12-24)
+
+Реализованы пункты 3 и 8 слепого концептуального аудита с учётом API Vic3 1.15 (строго без запуска ВМ `vic3-sandbox`):
+- **Адресный доход по стратам (п. 3):**
+  - В `common/pop_types/ld_pop_types_dependent_wage.txt` добавлен якорь `dependent_wage = 0.5` через `INJECT:capitalists` / `INJECT:aristocrats`.
+  - В `common/static_modifiers/ld_consumer_credit.txt`, `common/script_values/ld_money_model_values.txt` и `common/scripted_effects/ld_money_model.txt` плоский `state_dependent_wage_add` заменён на 3 адресных стратовых модификатора (`zz_ef_cc_wage_u`, `zz_ef_cc_wage_m`, `zz_ef_cc_wage_l` с зажимом `-0.9..20.0`, **`peasants` полностью исключены**). `zz_ef_dep_u/m/l` собираются в том же единственном проходе `every_scope_pop` в `ld_rich_literacy.txt`.
+  - `zz_ef_cc_limit` масштабирован на `max(zz_ef_banked_share_v, 0.05)`; `zz_ef_cc_floor_week` переведён на некрестьянских иждивенцев `zz_ef_dep_uml_v`.
+  - В `common/buy_packages/00_ef_buy_packages.txt` убран дублирующий «налог на воздух» `popneed_financial_products` (`wealth_15..99`), а `popneed_metal_hoard` плавно продлён на `wealth_15..99` (`round(4 * 1.06^(w-14))`, UTF-8 BOM).
+  - Добавлен `common/modifier_type_definitions/ld_v30_modifier_types.txt` (UTF-8 BOM) для явного объявления 13 `state_<poptype>_dependent_wage_mult` и `building_company_headquarter_throughput_add`.
+- **Реальная прибыль `weekly_profit`, доли финдистриктов и чистка `distress_auction` (п. 8):**
+  - В том же единственном проходе `every_scope_building` (`ld_money_model.txt`) добавлен сбор положительного частного `weekly_profit` (`zz_ef_sec_wp_1..4`); `ld_sector_shares_values.txt` и `ld_sector_shares.txt` взвешивают `e1..e4` по `weekly_profit` (с откатом на уровни при нулевой прибыли).
+  - В `ld_company_accounts.txt` / `ld_company_accounts_values.txt` введён вес доходности `zz_ef_co_wt` (по `company_owned_levels` и `company_prosperity`) для распределения доходов, обслуживания и вмененного долга.
+  - В `pm_financial_district_publicly_traded` (`ld_ownership_evolution_pm.txt`) доли сбалансированы как `6` капиталистам / `2` бюрократам / `2` клеркам.
+  - `ld_distress_auction.txt` очищен от списания депозитов покупателей (`zz_ef_da_rec = 0`, честное списание `1:1` против капитала банков с сохранением `bank_sum = 0`, `branch = 0`, `EFI = 0`, `EFQ = 0`), а при дефолте компании добавлен штраф `zz_ef_co_default_hq` (`building_company_headquarter_throughput_add = -0.25` на `scope:zz_ef_co_cty`, 12 мес.).
+- **Проверки:** `ld_test_consumption.py` PASS, `ld_test_resolution.py` PASS, `regen_*.py --check` 20/20 OK, `py_compile` OK, `git diff --check` OK, `v3 lint --refresh --playset Ledgerdemain` 0 ошибок (последний фикс BOM на `ld_v30_modifier_types.txt`), `v3 docs check` 0 находок.
+- **Следующий шаг:** 10-летний прогон на `vic3-sandbox` и замер эффектов v28–v30.
