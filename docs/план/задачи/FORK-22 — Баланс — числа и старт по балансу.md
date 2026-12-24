@@ -209,3 +209,10 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 7. **Профайлер `0.00 мс/тик`** (`tools/ld_run_report.py`): в `profile_1856/profile.csv` (`ticks = 708`) есть только 7 снимков (`e_root`, `e_day_step`, `day`, `world1`, `world2`, `world3`, `e_edge`), без спуска в `ld_scheduler_on_actions.txt:24..30`; для неснятых подсистем `captured = False` теперь явно выводится `не снято` вместо вводящего в заблуждение `0.00 мс/тик (0%)`. 3 снятые мировые подсистемы (`ld_sched_exchange_close 4.28 мс/тик`, `ld_sched_world 0.72 мс/тик`, `ld_sched_clearing_settle 0.46 мс/тик`) отображаются корректно.
 - **Проверки:** `ld_test_consumption.py` PASS, `ld_test_resolution.py` PASS, `regen_*.py --check` 20/20 OK, `py_compile` OK, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (0 показано), `v3 docs check` (0 находок).
 - **Следующий шаг:** дымовой и ночной 40-летний прогон (`1836–1876`) на `vic3-sandbox`.
+
+### v32b — перевод рычага `cf` на `zz_ef_bk_room_cr` (`f1d2c9f9`, 2026-12-25)
+
+По итогам 1-летнего дымового гейта `v32_smoke_1yr_1836_1837` (PASS, `0/0` по всем 12 инвариантам, `ki` flips `>0.2 = 0`, `|w.other| / M2 <= 0.10%`, `0` всплесков продаж металла):
+- В `common/script_values/ld_psc_private_allocation.txt` (`zz_ef_psc_credit_f`) чтение старого `var:zz_ef_bk_free_cr` (который в Variant A обнулялся в крупных странах типа GBR и держал рычаг `cf = 0.50` в ~50% недель) заменено на `var:zz_ef_bk_room_cr` — новый капитально-депозитный потолок для бизнес-кредита из `v32`.
+- **Проверки:** `ld_test_consumption.py` PASS, `ld_test_resolution.py` PASS, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5559`, `v3 95`).
+- **Следующий шаг:** ночной 40-летний цикл `v32b` (`1836–1856` + `1856–1876`) с CPU-профилированием (`1856.1.1` и `1876.1.1`) и слепым экономическим аудитом (`gemini-neon`).
