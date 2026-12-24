@@ -28,6 +28,13 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 
 ## Ход
 
+- 24.12 — v31c, форк `83893c95`. **Микро-калибровка Этапа IV («Кредитный шлюз», Вариант А):**
+  1. **Буфер пула стройки (`common/scripted_effects/ld_money_model.txt`, `zz_ef_business_credit_step`):** `ld_bc_pool_floor` поднят с `4` до **`8` недель**: `max(gdp / 52 * 8, investment_pool_gross_income * 8)`.
+  2. **Бизнес-депозиты `zz_ef_comp_dep` в `M1` (`common/scripted_effects/ld_money_model.txt`):** ставка накопления избыточной прибыли (`cash_reserves_ratio >= 0.90`) `0.02 → 0.04` (`4%`), недельный кэп `gdp * 0.0005 → gdp * 0.001` (`0.1% ВВП`, `min = 25`), кэп запаса `gdp * 0.05 → gdp * 0.08` (`8% ВВП`). Оборотный отток `0.015/нед.` оставлен без изменений.
+  3. **Снятие лишнего фильтра `zz_ef_v_d_govlv < 0` для `lvl_tr` в `other_tr` (`common/scripted_effects/ld_ledger.txt`):** убрано избыточное условие `zz_ef_v_d_govlv < 0` перед `zz_ef_lvl_is_buy_v = 1` в блоке `other_tr` (круглые приватизации казны в одну неделю с достройкой госуровня снова попадают в `zz_ef_lvl_buy_tr`). Никаких эвристик `other_pool` не добавлено (`other_pool = 0`).
+  4. **Тесты:** `tools/ld_test_consumption.py` обновлён под контракт `v31c`.
+  Проверки: `ld_test_consumption.py` PASS (`10 011` расчётов, `mrest_g/s=0/0`, `bank_sum=0`, `deposits >= 0`), `ld_test_resolution.py` PASS (`bank_sum=0.00`, `map_diff=0.00`, `min dep=0.0`), `20/20` `regen_*.py --check`, `py_compile`, `git diff --check`, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5559`, `правила v3 95`, подавлено `5654`), `v3 docs check` (`находок 0`, 643 документа). Далее: 20-летний прогон `v31c` + CPU-профиль в ВМ `vic3-sandbox`.
+
 - 24.12 — v31b, форк `64ed4526`. **Калибровочный хотфикс Этапа IV («Кредитный шлюз», Вариант А) по итогам 10-летки `sim2_stage4_v31_1836_1846`:**
   1. **Буфер частной стройки `pool_floor` в Кредитном шлюзе (`common/scripted_effects/ld_money_model.txt`, `zz_ef_business_credit_step`):** выдача `+zz_ef_f_bc_new` в `investment_pool` сохранена полностью; списание погашения `ld_bc_pool_repay` (`zz_ef_eng_sub_pool`) ограничено избытком сверх 4-недельного буфера стройки `ld_bc_pool_floor = max(gdp / 52 * 4, investment_pool_gross_income * 4)`. Внутреннее погашение `zz_ef_bc_debt` и зачисление процентов в `zz_ef_bank_capital` не затронуты (`bank_sum = 0`).
   2. **Балансировка бизнес-депозитов `zz_ef_comp_dep` в `M1` (`common/scripted_effects/ld_money_model.txt`):** ставка накопления избыточной прибыли (`cash_reserves_ratio >= 0.90`) снижена с `10%` до `2%`, недельный кэп `0.05% ВВП` (`min = 25`), кэп запаса `5% ВВП` (вместо `25% ВВП`), добавлен естественный оборотный отток `1.5%/нед.` (`zz_comp_dep_out`, с зажимом `>= 0`).
