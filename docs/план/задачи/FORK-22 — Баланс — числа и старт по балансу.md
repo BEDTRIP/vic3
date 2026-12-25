@@ -250,3 +250,24 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 7. **Профайлер и отчёт планировщика** (`tools/ld_run_report.py`, `.agents/skills/vic3-sandbox/SKILL.md`): обновлены номера строк `ld_scheduler.txt` (`205/284/296/298/302/309`), добавлена подсистема `zz_ef_sched_monthly`, в шаблон `ui:prof` добавлены пути `1.1.1.1.1.1.1.2.1=step` и `1.1.1.1.1.1.1.1=monthly`.
 - **Проверки:** `ld_test_consumption.py` PASS (добавлены регрессии `v34`), `ld_test_resolution.py` PASS, `regen_*.py --check` 20/20 (`0 failed`), `py_compile` OK, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5559`, `v3 95`).
 - **Следующий шаг:** контрольный прогон `v34` и повторный замер бирж, CAGR ВВП, маржи стройсектора, ставок ЦБ, банковского спреда и профилей планировщика.
+
+### v35 — фиксы кризисов, оживление кредитных рейтингов `AAA..D` и точечные правки `v34` (`196800be`, 2026-12-25)
+
+Подготовка к 60-летнему прогону (`1836–1896`), строго без запуска ВМ `vic3-sandbox`:
+1. **Блок A — 5 фиксов кризисов:**
+   - **CB bail-out буфера капитала вместо стрижки вкладчиков** (`ld_bank_subjects.txt`, `zz_ef_bk_restructure`): если у страны есть ЦБ (`NOT = { has_law = law_type:law_ld_cb_none }`) и после списания кредита ЦБ остаточная дыра `var:zz_ef_bk_hole <= 0`, `+5%` буфер `zz_ef_bk_buf` вливается за счёт `zz_ef_cb_retained` (`zz_ef_bk_cap += buf`, `zz_ef_bank_capital += buf`, `zz_ef_cb_retained -= buf`) без стрижки вкладчиков (`zz_ef_bk_xd = zz_ef_bk_xf = zz_ef_bk_rescue = 0`). При `law_ld_cb_none` или `hole > 0` работает прежний bail-in строго `0/0`.
+   - **Обход `zz_ef_panic_shock` в `zz_ef_crash_contagion`** (`ld_crisis_policy.txt`): заменено прямое выставление `zz_ef_panic`/`ld_panic.1` на вызов `zz_ef_panic_shock = yes` (работают кулдаун `ld_panic_cd = 365` и фильтр `zz_ef_ledger_deposits_v >= 50000`).
+   - **Верхний срок острой фазы паники** (`ld_trust.txt`): в `zz_ef_panic_shock` запоминается `ld_panic_start_week = global_var:zz_ef_sched_week`; в `zz_ef_panic_week` по истечении `>= 78` недель (~1.5 года) паника принудительно завершается (снятие `zz_ef_panic`/`ld_panic_start_week`/`zz_ef_calm_since`, `ld_panic_cd = 365`, `ld_bank_recovery`, `ld_panic.2`).
+   - **Гистерезис `ld_default_hyst` только на вход** (`ld_diplomacy.txt`): из ветки `default_exit` в `ld_sovereign_step` убрано `NOT = { has_variable = ld_default_hyst }`.
+   - **Повторная реструктуризация при поддержке ЦБ** (`ld_bank_subjects.txt`): при `zz_ef_bk_restructured` книга отправляется в `ld_bk_retire` только если `law_ld_cb_none` ИЛИ дыра глубже `-3%` депозитов.
+2. **Блок B — оживление кредитных рейтингов `AAA..D`:**
+   - **Лёгкая `O(1)` формула `country_credit_score`** (`00_financial_scripted_value.txt`): шкала `0..100` сохранена (под `country_credit_pondered_mean` / `divide = 31` и пороги `AAA>=9..D<1`); база `85`, долг/ВВП (`-35..0`), дефолт (`-45`), банкротство (`-55`), доверие `zz_ef_trust_v` (`-20..+10`), покрытие ЦБ на металле `zz_ef_cb_cover` (`-15..+10`), инфляция `zz_ef_inflation` (`-15..0`), паника (`-15`).
+   - **Подключение к суверенной доходности** (`ld_money_model_values.txt`): добавлена рейтинговая поправка `zz_ef_rating_spread_adj` (`AAA/AA`: `-0.0025`, `A/BBB`: `0`, `BB/B`: `+0.004`, `CCC..D`: `+0.01`) в `zz_ef_gov_rate_target` (с `min = 0.005`).
+   - **Подключение к спросу на иностранные гособлигации** (`ld_exchange_trade_values.txt`, `ld_exchange_trade.txt`): `zz_ef_xch_rating_demand_mult_v = clamp(0.5 + 0.5 * score / 100, 0.5, 1.0)` подключён через `zz_ef_xch_bid_rating_mult_$K$` для `K = b`.
+3. **Блок C — 4 точечных фикса `v34`:**
+   - **Зажим `zz_ef_rate_bias`** (`ld_policy.txt`): в `ld_policy_raise` и `ld_policy_cut` добавлены `max = 0.02` и `min = -0.015`.
+   - **Золотое взвешивание (`× gpm`) мировых банковских ставок и спредов** (`tools/ld_run_report.py`): в `a.drate_w`/`a.lrate_w` и `calm_banks` вес умножается на `gpm` страны (с фолбэком `1.0`).
+   - **Маппинг `zz_ef_sched_monthly`** (`tools/ld_run_report.py`): убран ложный контейнер `ld_scheduler.txt:200`, добавлены `194`/`186` наряду с `205`/`284`.
+   - **Skill `vic3-sandbox`** (`.agents/skills/vic3-sandbox/SKILL.md`): зафиксирован проверенный на `v34 E2` путь `1.1.1.1.1.1.1.1.1.1.1.1=step_subs` (10/10 подсистем).
+- **Проверки:** `ld_test_consumption.py` PASS (добавлены регрессии `v35`), `ld_test_resolution.py` PASS (`bank_sum = 0.00`, `map_diff = 0.00`, `min dep = 0.0`), `regen_*.py --check` 20/20 (`0 failed`), `py_compile` OK, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5567`, `v3 95`).
+- **Следующий шаг:** контрольный 60-летний прогон (`1836–1896`) на `vic3-sandbox`.
