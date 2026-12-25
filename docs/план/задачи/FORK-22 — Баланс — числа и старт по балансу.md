@@ -272,3 +272,17 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 - **Проверки:** `ld_test_consumption.py` PASS (добавлены регрессии `v35` и `v35b`), `ld_test_resolution.py` PASS (`bank_sum = 0.00`, `map_diff = 0.00`, `min dep = 0.0`), `regen_*.py --check` 20/20 (`0 failed`), `py_compile` OK, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5567`, `v3 95`).
 - **Дополнение `v35` — оживление акций 1-го эшелона `asset_s` (`fa43444f`):** в `common/scripted_effects/ld_company_shares.txt` разведён расчёт барьера `zz_xs_net_bk` (`zz_ef_xch_g_bk`) и `zz_xs_net_pp` (`zz_ef_xch_g_pp`); добавлен дисконтный спрос (value-покупки) для бумаг с `net <= 0` и `zz_ef_xmul_s_v < 0.98` (`bv = 0.005`, бюджет `0.35×`); в `zz_ef_xch_sell_one_s` ротация float для бумаг с `zz_ef_xmul_s_v >= 1.0` поднята `0.008 → 0.015` (строго с сохранением `zz_ef_xch_rot_side_$T$` без self-wash).
 - **Следующий шаг:** контрольный 60-летний прогон (`1836–1896`) на `vic3-sandbox`.
+
+### v35c — закрытие 4 P0 + 2 P1 находок аудита ограничений кода `v34` (`8514a13c`, 2026-12-25)
+
+Точечные правки поверх `fa43444f` по результатам `audit_code_clamps_v34.md`, строго без запуска ВМ `vic3-sandbox`:
+1. **[P0] Убран фантомный `credit crunch`** (`ld_money_model_values.txt`, `ld_bank_subjects.txt`): `zz_ef_crunch_limit_part` и `zz_ef_bk_over` переведены со старой кассовой `var:zz_ef_bk_free_cr` на капитально-депозитную `var:zz_ef_bk_room_cr` (по аналогии с `v32b`).
+2. **[P0] Поднят потолок `zz_ef_nav`** (`ld_fund_books.txt:247`): `max = 5 → max = 100` (сохранены `min = 0` и защита от деления на пыль `tot_u >= 1`).
+3. **[P0] Дисконтный value-спрос на `e1..e4`, `b` и `m`** (`ld_sector_shares.txt`, `ld_exchange_trade.txt`):
+   - В `ld_sector_shares.txt` (`zz_ef_xch_keep_best_e`, `zz_ef_xch_eval_e_fast`, `zz_ef_xch_post_buy_e`) разведён расчёт `zz_ef_xch_g_bk` и `zz_ef_xch_g_pp`; при `net <= 0` и `zz_ef_xmul_$K$_v < 0.98` (если бумага не в `zz_ef_xa_*`) разрешён дисконтный value-спрос с `bv = 0.005` и бюджетом `0.35×`.
+   - В `ld_exchange_trade.txt` (`zz_ef_xch_weigh_issue`, `zz_ef_xch_post_buys`, `zz_ef_xch_keep_best`) разрешён мягкий дисконтный value-спрос (`bv = 0.005`) при `xmul < 0.98` для `b` (внешних и внутренних) и `m` (для `bk`/`pp`; резервы `cb` сохраняют строгий фильтр `base > rmin`).
+4. **[P0] Авто-ребалансировка кэш-буфера дилера биржи** (`ld_investment_fund.txt`): добавлен `zz_ef_fd_rebalance` (`zz_ef_fd_rebalance_inv`, `zz_ef_fd_rebalance_b`), вызываемый в `zz_ef_fund_week_step`; при `zz_ef_fd_dep_v < 15% * zz_ef_fd_capital_v` и наличии инвентаря дилер мягко разгружает до `2.5%/нед` каждой позиции (`m`, `s`, `e1..e4`, `b`) домашним банкам по живой котировке (точная двойная запись: `bank_sum = 0`, `EFI = 0`, `EFQ = 0`).
+5. **[P1] Согласован потолок плеча банков** (`ld_bank_subjects_values.txt`): `zz_ef_bk_lev_max = 20 → 16`, и в `zz_ef_bk_room_v` убран хардкод `multiply = 12` (заменён на единую константу `multiply = zz_ef_bk_lev_max`).
+6. **[P1] Поднят потолок PM-модификатора серебра банков** (`ld_metal_accounts_values.txt:511`): `zz_ef_bank_mult_silver` `max = 25000 → max = 100000`.
+- **Проверки:** `ld_test_consumption.py` PASS (добавлены регрессии `v35c`), `ld_test_resolution.py` PASS (`bank_sum = 0.00`, `map_diff = 0.00`, `min dep = 0.0`), `regen_*.py --check` 20/20 (`0 failed`), `py_compile` OK, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5582`, `v3 95`).
+- **Следующий шаг:** контрольный 60-летний прогон (`1836–1896`) на `vic3-sandbox`.
