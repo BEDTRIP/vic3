@@ -414,3 +414,26 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
    - В `zz_ef_bk_restructure` исходная дыра сохраняется в `zz_ef_bk_hole_init` до вычета `cb_loss` и выводится в `EFK|bank_fail`.
 8. **P2 — стартовая капитализация дилерского фонда колониальных бирж (`common/scripted_effects/ld_investment_fund.txt`):** странам с живой биржей (`zz_ef_has_exchange = yes`) разрешён старт дилерского фонда из `zz_ef_bank_capital` по двойной записи (`inv +start`, `fd_dep +start`, `rq_bk_f +start`, без открытия `zz_ef_funds` без `joint_stock_companies`).
 - **Проверки:** `py_compile tools/ld_run_report.py` OK, `ld_test_consumption.py` PASS (добавлены assert'ы `v41`), `ld_test_resolution.py` PASS (`bank_sum = 0.00`, `map_diff = 0.00`, `min dep = 0.0`), `git diff --check` OK (оба репо), `v3 lint . --refresh --playset Ledgerdemain` (`tiger 5571`, `правила v3 95`, `показано 0`), `v3 docs check` (`находок нет`).
+
+### v42 — точечные доработки кода и чистка остатков E&F (`2026-12-26`)
+
+Реализовано поверх `master @ 91fedc41` (`v41b`), без запуска ВМ `vic3-sandbox` и без `ld_sync_live.py`:
+1. **`law_external_exchange_standard` (`common/laws/01_ef_monetary_system.txt`, `common/scripted_triggers/ld_metal_triggers.txt`, `common/scripted_effects/ld_anchor.txt`, `common/on_actions/ld_revolution_on_actions.txt`):**
+   - Добавлены триггеры `zz_ef_valid_anchor_issuer` и `zz_ef_has_valid_external_anchor`: `can_enact` теперь разрешён только для подданных, стран на чужом рынке и не-лидеров державного блока с валидным живым якорем (без свободного выбора произвольного якоря).
+   - Подключён безопасный `on_enact` (`zz_ef_external_exchange_on_enact`), сохраняющий физические резервы (`0/0`) и сразу привязывающий `var:zz_ef_anchor`.
+   - В `zz_ef_anchor_update` добавлена очистка устаревших/самоссылающихся якорей и автовыход `zz_ef_anchor_exit` (при потере сюзерена/рынка/блока или смерти якоря — безопасный перевод в подходящий стандарт / `law_no_monetary_system` без поломки баланса).
+   - Защита при отделении/гражданской войне (`FORK-17`): `zz_ef_anchor_update` вызывается в `zz_ef_rv_on_revolution_start`, `zz_ef_rv_on_secession_start` и `zz_ef_rv_on_revolution_end`.
+2. **Осмысленные `ai_will_do` / `ai_enact_weight_modifier` (`common/laws/01_ef_monetary_policy.txt`):**
+   - `law_devaluation`: ИИ склоняется при `zz_ef_cb_cover < 0.28`, остановке размена (`zz_ef_convertibility_suspended`) или долговом/дефляционном давлении (`in_default` / `scaled_debt >= 0.40` и `CPI < 92`), строго с проверкой отсутствия кулдауна `zz_ef_mp_cooldown`.
+   - `law_revaluation`: ИИ склоняется при `zz_ef_cb_cover > 0.65` и `zz_ef_price_index > 115` (без дефолта, паники, остановки размена и при отсутствии `zz_ef_mp_cooldown`).
+3. **Ревизия старых E&F-дневников и сиротских ивентов (`common/journal_entries/00_ef_divers_je.txt`, `common/journal_entries/00_ef_financial_center_je.txt`, `events/00_ef_economic_event.txt`):**
+   - В `events/00_ef_economic_event.txt` отключены (закомментированы) сиротские события `00_ef_economic_event.95` и `00_ef_economic_event.96` (нигде не вызываются).
+   - В `silver_crisis_je_1` исправлено `C:USA` → `c:USA ?=`.
+   - В `je_ef_efcc_situation` и `financial_center_je_2` убраны пустые блоки `first_valid = { }` и добавлены `has_variable` / `?=` проверки переменных статуса (`economic_crisis`, `currency_crisis`, `central_bank_bankruptcy`, `country_bankruptcy`, `economic_instability_count`, `je_efcc_1_global_variable_progress_bar_1`, `country_bankruptcy_count_var_pourcentage`, `speculative_share_2`). Живые дневники `financial_center_je_1` и `financial_center_je_2` сохранены.
+4. **Активная скупка мелких производителей монополистами (`ADR-0346`, `common/defines/zz_ef_reinvestment_defines.txt`):**
+   - Без хардкода зданий и без нарушения инварианта `v40` M-15 (`OWNER_COMPANY_PRIVATIZATION_CHANCE_MULTIPLIER = 0.30` сохранён): усилены нативные defines монополистов `PRIVATIZATION_DISCOUNT_MONOPOLY` (`0.65 → 0.80`) и `PRODUCTION_BUILDING_AUTONOMOUS_INVESTMENT_COMPANY_MONOPOLY_MULT` (`1.75 → 2.75`), чтобы компании с монопольной хартией приоритетнее выкупали и консолидировали профильные уровни.
+5. **Сюжетные ивенты для перегрева/краха биржи и дистресса крупных компаний (`events/ld_market_events.txt`, `common/static_modifiers/ld_market_events.txt`, `common/scripted_effects/ld_market_events.txt`, `common/scripted_effects/ld_world_month.txt`, `localization/{russian,english}/ld_market_events_l_*.yml` UTF-8 BOM):**
+   - `ld_market.1` — *Биржевой перегрев* (`zz_ef_xlm_heat_v > 1.35`, кулдаун 5 лет): ужесточение маржи vs невмешательство.
+   - `ld_market.2` — *Паника на бирже* (`zz_ef_panic` или `heat < 0.72`, кулдаун 5 лет): поддержка дилера по двойной записи `zz_ef_post_eng` (`FROM = treasury TO = pool CLAIM = zz_ef_pop_deposits`, `0/0`) vs заморозка торгов vs рыночная чистка.
+   - `ld_market.3` — *Кризис крупной компании* (`zz_ef_co_distress`, `levels >= 5`, кулдаун 5 лет): санационный кредит/госгарантия vs контролируемое банкротство.
+   - Подключены в ежеквартальный цикл `zz_ef_world_month_ef` (только для игрока, редкий бросок, жёсткий кулдаун `1825` дней).
