@@ -383,3 +383,27 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
 2. **Завершение `M-32` (`tools/ld_run_report.py`):**
    - `f_prim_g` и `f_sec_g` уже парсились из `EFD|xch_month` в `xch` и `summ['x.*']`, но отсутствовали в `EXCHANGE_KEYS`, списке метрик `epoch.world` и `ex_out` в `write_audit_jsonl`. Добавлены во все три места (`audit_facts.jsonl` на `v40_gate_10yr_1836_1846` во временной папке: `+1,724` байта, `3,694,338` vs `3,692,614`; `total f_prim_g = 31930`, `total f_sec_g = 559640`, `n=122`).
 - **Проверки:** `py_compile tools/ld_run_report.py` OK, `ld_test_consumption.py` PASS, `ld_test_resolution.py` PASS, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5569`, `v3 95`), `v3 docs check` (`находок нет`).
+
+
+### v41 — чистка фантомов и нулей бирж (`2026-12-26`)
+
+Реализовано поверх `master @ 9d70c5e3` (`v40b`) по спецификации `_tmp_analysis/v40_gate_10yr_1836_1846/phantoms_and_zeros_audit_v40.md` (read-only), строго без запуска ВМ `vic3-sandbox` и без `ld_sync_live.py`:
+1. **P0 — орфанные `zz_ef_rq_fd_*` на 49 странах без фонда (`common/scripted_effects/ld_pop_consumption.txt`):** в `ld_pop_xch_sell_step` добавлен guard `has_variable = zz_ef_fd_founded` перед списанием `pp` и зачислением `fd`, сохраняя парность дебет/кредит (`EFI = 0`, `EFQ = 0`, `bank_sum = 0`).
+2. **P0 — разморозка Цин (`CHI`) при `law_isolationism` (`common/scripted_triggers/ld_fc_triggers.txt`):** в `zz_ef_xch_banned` ветки `law_isolationism` обёрнуты в `NOT = { this = scope:zz_ef_xch_d }`, чтобы изоляционизм запрещал только трансграничное движение капитала, но разрешал внутреннюю торговлю на собственной бирже.
+3. **P0 — биржи-призраки после смены тега / гражданской войны (`common/scripted_effects/ld_exchange.txt`, `common/scripted_effects/ld_exchange_trade.txt`):**
+   - Добавлен `zz_ef_fc_state_resync` (вызывается в `zz_ef_xch_route`): при `NOT = { zz_ef_has_exchange = yes }` и наличии стейта с `bg_financial_centre` (`level >= 1`) перепривязывает `zz_ef_fc_state` (`ONT`, рев. `BIC`).
+   - При потере биржи безопасно снимается `zz_ef_fd_start_due` (а `zz_ef_fd_founded` снимается только при `zz_ef_fd_dep_v <= 0` и `zz_ef_fd_capital_v <= 0`, без поломки баланса `dep/cap`).
+   - В `zz_ef_xch_month_roll` при `zz_ef_has_exchange = no` и `var:zz_ef_xmo_to <= 0` переменные `zz_ef_xmo_*` удаляются (`remove_variable`), а пустые строки `has=0` не логируются.
+4. **P1 — защита от цикличных `bank_fail` (`common/scripted_effects/ld_bank_subjects.txt`):** в `zz_ef_bk_box_fail` добавлена принудительная ликвидация `ld_bk_retire = yes` при `has_variable = ld_book_gen var:ld_book_gen >= 3` (останавливает петлю `NSW` 5×).
+5. **P1 — очистка фантомных банковских контейнеров и орфанов мёртвых стран (`common/scripted_effects/ld_bank_subjects.txt`, `common/scripted_effects/ld_subject_metal.txt`):**
+   - Ленивое создание `zz_ef_bk_gov_box` только при `var:zz_ef_bk_g >= 0.5` и свободном слоте (защищены все обращения `exists = var:zz_ef_bk_gov_box`).
+   - При `var:zz_ef_bk_t <= 0` и нулевых балансах (`< 0.01`) пустой `pri_box` удаляется из `zz_ef_bk_subj` (и возвращается при появлении банка), сохраняя `bank_sum == 0.00` и `map_diff == 0.00`.
+   - В `zz_ef_metal_heir_apply` после переноса претензий уничтожаются контейнеры мёртвой страны (`zz_ef_bk_cty ?= scope:zz_ef_mh_dead`) и чистятся устаревшие флаги `zz_ef_fd_*` (`D00`).
+6. **P1 — учёт `to_f_prim` и прозрачность `EFU` (`common/scripted_effects/ld_investment_fund.txt`, `common/script_values/ld_run_log_values.txt`):**
+   - Добавлен `zz_ef_xmo_add = { N = to_f_prim V = local_var:zz_ef_fd_to_g }` в закрытой подписке и в погашении дилерского фонда.
+   - В `zz_ef_log_assets` и `zz_ef_log_units` добавлен fallback на `var:zz_ef_fd_capital` и `zz_ef_rq_out_f_v` при отсутствии независимых контейнеров `zz_ef_funds`.
+7. **P2 — 190 ложных нулей `to_b_g` и `hole=0.00000` (`common/scripted_effects/ld_exchange_trade.txt`, `tools/ld_run_report.py`, `common/scripted_effects/ld_bank_subjects.txt`):**
+   - В `xch_month` `to_b_g` логируется с точностью `|1`; в `ld_run_report.py` добавлен fallback на `to_b_f` при `to_b_g == 0` и `to_b_f > 0`.
+   - В `zz_ef_bk_restructure` исходная дыра сохраняется в `zz_ef_bk_hole_init` до вычета `cb_loss` и выводится в `EFK|bank_fail`.
+8. **P2 — стартовая капитализация дилерского фонда колониальных бирж (`common/scripted_effects/ld_investment_fund.txt`):** странам с живой биржей (`zz_ef_has_exchange = yes`) разрешён старт дилерского фонда из `zz_ef_bank_capital` по двойной записи (`inv +start`, `fd_dep +start`, `rq_bk_f +start`, без открытия `zz_ef_funds` без `joint_stock_companies`).
+- **Проверки:** `py_compile tools/ld_run_report.py` OK, `ld_test_consumption.py` PASS (добавлены assert'ы `v41`), `ld_test_resolution.py` PASS (`bank_sum = 0.00`, `map_diff = 0.00`, `min dep = 0.0`), `git diff --check` OK (оба репо), `v3 lint . --refresh --playset Ledgerdemain` (`tiger 5571`, `правила v3 95`, `показано 0`), `v3 docs check` (`находок нет`).
