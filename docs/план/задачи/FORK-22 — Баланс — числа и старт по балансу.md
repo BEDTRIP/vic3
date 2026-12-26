@@ -352,3 +352,23 @@ touches: ["Economic-and-Financial-Ledgerdemain-Mod/"]
    - В `common/script_values/ld_money_model_values.txt`: в `zz_ef_cb_repay` обращения к `investment_pool` (и `subtract = zz_ef_cash_buffer`) заменены на `zz_ef_bank_book_v` (при сохранении страховки `max = ld_cash_available` и `max = var:zz_ef_bank_cb_debt - var:ld_reserved_cb` в `ld_money_model.txt`).
 - **Проверки:** `ld_test_consumption.py` PASS (добавлены assert'ы `v37b`), `ld_test_resolution.py` PASS (`bank_sum = 0.00`, `map_diff = 0.00`, `min dep = 0.0`), `regen_*.py --check` 20/20 (`0 failed`), `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5566`, `v3 95`).
 - **Следующий шаг:** после завершения дымового теста `v37` прогнать `v37b` и проверить выздоровление банков на санации и гашение `cbd`.
+
+### Ход `v40` — Макро-калибровка, рейтинги, компании и аналитика кризисов (`M-09, M-10, M-15, M-17..M-19, M-24, M-27, M-32`)
+- **База:** `38686fd8` (`Economic-and-Financial-Ledgerdemain-Mod`). Бухгалтерские инварианты `0/0` не ослаблены.
+1. **`M-09` (P1) — Нормализация шкалы суверенных кредитных рейтингов (`0..10`):**
+   - В `common/script_values/00_financial_scripted_value.txt`: убран безусловный `+10` (`AAA`) для лидера №1 ИИ в `country_credit_pondered_mean`; все страны с ЦБ оцениваются на полной шкале `country_credit_score * 0.08 + institution_economic_central_bank_lvl` (`0..10`), без ЦБ — `country_credit_score * 0.06` (`0..6`). В `country_credit_score` (`base 82`) добавлены бонусы за размен (`+5`), отсутствие заимствований (`+4`) и глубину экономики (ВВП ≥ `15M`/`50M`: `+2`/`+4`).
+2. **`M-15` (P1) — Мягкая калибровка перевеса компаний:**
+   - В `common/defines/zz_ef_reinvestment_defines.txt`: `OWNER_COMPANY_EXPANSION_CHANCE_MULTIPLIER` и `OWNER_COMPANY_PRIVATIZATION_CHANCE_MULTIPLIER` снижены с `0.35 / 0.35` до `0.30 / 0.30`.
+3. **`M-10` (P1) — Расширение нижней границы конкурентной банковской ставки:**
+   - В `common/script_values/ld_bank_subjects_values.txt`: нижняя граница `zz_ef_bk_competitive_rate` снижена с `0.025` до `0.015` при сохранении пола `local_var:zz_bk_dep_r + 0.005`.
+4. **`M-17` + `M-18` + `M-19` (P1) — Атрибуция кризисов, правопреемства и отключений размена:**
+   - В `common/on_actions/ld_revolution_on_actions.txt`: в `rev_start` и `sec_start` добавлено имя родительской страны (`[THIS.GetCountry.GetNameNoFormatting]`).
+   - В `common/scripted_effects/ld_bank_subjects.txt`: введён счётчик поколений реструктуризации `ld_book_gen` и поля `gen` / `bailouts` в строке `EFK|bank_fail`.
+   - В `common/script_values/ld_money_model_values.txt`, `common/scripted_effects/ld_money_model.txt` и `common/scripted_effects/ld_war_monetary.txt`: добавлен код причины `zz_ef_conv_why_v` (`why` в `EFX`: `0=ok`, `1=non_metal`, `2=suspended`, `3=no_metal`, `4=cover<0.20`, `5=cover<0.25_arrears`), вспомогательные `zz_ef_is_at_war_v` / `zz_ef_in_default_v` и лог `EFM|conv_susp`.
+5. **`M-24` + `M-27` (P2) — Потолок `NAV` и гистерезис листинга:**
+   - В `common/script_values/ld_investment_fund_values.txt`: потолок `zz_ef_fd_nav_v` поднят с `5` до `100`.
+   - В `common/scripted_effects/ld_listing.txt`: добавлен гистерезис `+0.05` (`zz_lst_keep_target`) при снятии листинга с уже публичных штаб-квартир.
+6. **`M-32` + полировка `v39b` (`bad_co`, `dead_refs`, отчёт):**
+   - В `common/scripted_effects/ld_claims.txt` и `common/scripted_effects/ld_world_month.txt`: `bad_co` оставлен строгим детектором перевыпуска (`ld_co_diff > 1`), любой отрицательный внутринедельный транзит (`< -1`) идёт в `bad_co_u`; очистка мёртвых/нулевых обратных индексов вынесена в `zz_ef_rq_world_prune_lists` и вызывается ежемесячно независимо от `zz_ef_logs_on`.
+   - В `tools/ld_run_report.py`: добавлен экспорт и суммирование `f_prim_g` / `f_sec_g` из `EFD|xch_month` (`efi_bad_n` не учитывает `bad_co_u`).
+- **Проверки:** `ld_test_consumption.py` PASS (добавлены проверки `v40`), `ld_test_resolution.py` PASS (добавлен `check_v40_rating_scale`), `py_compile tools/ld_run_report.py` OK, `regen_*.py --check` `20/20 OK`, `git diff --check` OK, `v3 lint . --refresh --playset Ledgerdemain` (`показано 0`, `tiger 5566`, `v3 95`).
